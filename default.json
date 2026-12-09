@@ -133,7 +133,7 @@
       "dependencyDashboardApproval": true
     },
     {
-      "description": "One week release age for minor, patch, digest and lockFileMaintenance",
+      "description": "One week release age for major, minor, patch and digest",
       "matchUpdateTypes": [
         "major",
         "minor",
@@ -141,6 +141,16 @@
         "digest"
       ],
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Disable Terraform lock file maintenance as it ignores minimumReleaseAge.",
+      "matchManagers": [
+        "terraform"
+      ],
+      "matchUpdateTypes": [
+        "lockFileMaintenance"
+      ],
+      "enabled": false
     },
     {
       "description": "v prefix workaround for action updates",
