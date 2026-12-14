@@ -143,14 +143,13 @@
       "minimumReleaseAge": "7 days"
     },
     {
-      "description": "Disable Terraform lock file maintenance as it ignores minimumReleaseAge.",
-      "matchManagers": [
-        "terraform"
-      ],
-      "matchUpdateTypes": [
-        "lockFileMaintenance"
-      ],
-      "enabled": false
+      "description": "Disable standalone Terraform lockfile maintenance and bump ranges so minimumReleaseAge is respected",
+      "matchManagers": ["terraform"],
+      "matchDepTypes": ["required_provider"],
+      "rangeStrategy": "bump",
+      "lockFileMaintenance": {
+        "enabled": false
+      }
     },
     {
       "description": "v prefix workaround for action updates",
