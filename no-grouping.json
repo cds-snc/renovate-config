@@ -96,13 +96,14 @@
       "minimumReleaseAge": "7 days"
     },
     {
-      "description": "Disable standalone Terraform lockfile maintenance and bump ranges so minimumReleaseAge is respected",
+      "description": "Disable Terraform binary and provider updates",
       "matchManagers": ["terraform"],
-      "matchDepTypes": ["required_provider"],
-      "rangeStrategy": "bump",
-      "lockFileMaintenance": {
-        "enabled": false
-      }
+      "matchDepTypes": [
+        "required_version",
+        "required_provider",
+        "provider"
+      ],
+      "enabled": false
     },
     {
       "description": "v prefix workaround for action updates",
